@@ -44,3 +44,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function makeLane(o,i){return {...o,pos:.5,progress:0,phase:i*.8,platformX:o.x,beat:0,match:false}}
 function show(title,msg,btn){$('overlayTitle').textContent=title;$('overlayText').innerHTML=msg;$('overlayBtn').textContent=btn;$('overlay').style.display='grid'}
 function hide(){$('overlay').style.display='none'}
+function init(n){level=n;const c=configs[n];lanes=c.lanes.map(makeLane);fractures=c.fractures.map(f=>({...f}));time=c.time;clock=0;selected=0;sync=0;empLeft=0;empTimer=c.emp?8:0;lastUsed=-1;running=false;paused=false;ended=false;dragging=-1;hud();draw();show('LEVEL '+(n+1)+': '+c.name,'Tune '+lanes.length+' pendulum lane'+(lanes.length>1?'s':'')+'. Move the weight until the live cadence falls inside the target band. Hold each lane in sync until its meter fills. '+(c.emp?'Watch for EMP pulses that lock your most recently used switch. ':'')+(fractures.length?'Move away from red fracture zones while they are active.':'No fracture cycling in this tutorial stage.'),'Begin level')}
+function hud(){let complete=lanes.filter(l=>l.progress>=1).length;$('level').textContent=(level+1)+' / 5';$('sync').textContent=Math.round(sync*100)+'%';$('syncbar').style.width=(sync*100)+'%';$('time').textContent=Math.ceil(time)+'s';$('targets').textContent=complete+' / '+lanes.length;$('emp').textContent=empLeft>0?empLeft.toFixed(1)+'s':(configs[level].emp?'CHARGING':'OFF')}
+function start(){running=true;paused=false;hide();lastFrame=performance.now()}
+function restart(){init(level);start()}

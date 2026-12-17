@@ -86,3 +86,7 @@ lanes.forEach((l,i)=>{
 let y=l.y,selectedLane=i===selected,locked=activeLock(i);
 rounded(l.x-175,y-55,350,185,14,'#17344a','#43647b');ctx.fillStyle='#a6c7d9';ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('METRONOME LANE '+(i+1),l.x-158,y-34);
 let target=l.target+Math.sin(clock*.38+i*1.7)*l.shift+Math.sin(clock*.13+i)*l.shift*.45;
+ctx.fillStyle='#102537';ctx.fillRect(l.x-145,y-16,290,23);ctx.fillStyle='#49d6d0';ctx.fillRect(l.x-145+(target-.48)/1.55*290-14,y-18,28,27);ctx.fillStyle='#e9faff';ctx.font='11px system-ui';ctx.fillText('TARGET TEMPO',l.x-145,y-24);
+ctx.fillStyle='#8aa6b8';rounded(l.x-145,y+32,290,8,4,'#7f9bac');for(let k=0;k<=10;k++){let xx=l.x-145+k*29;ctx.fillStyle='#d3e8f4';ctx.fillRect(xx,y+28,2,16)}
+fractures.filter(f=>f.lane===i).forEach(f=>{let phase=clock%f.period,active=phase>f.period*.42&&phase<f.period*.75,fx=l.x-145+f.at*290;ctx.fillStyle=active?'#ff6266aa':'#ff626633';ctx.fillRect(fx-f.width*145,y+24,f.width*290,25);if(active){ctx.strokeStyle='#ff7c82';ctx.setLineDash([4,4]);ctx.strokeRect(fx-f.width*145,y+24,f.width*290,25);ctx.setLineDash([])}});
+let wx=l.x-145+l.pos*290;ctx.save();ctx.shadowBlur=selectedLane?20:8;ctx.shadowColor=locked?'#ff7777':'#8ceeff';rounded(wx-17,y+21,34,32,8,locked?'#a84e55':'#b8e7f3',selectedLane?'#ffffff':'#5e8ca4');ctx.fillStyle='#18364a';ctx.beginPath();ctx.arc(wx,y+37,6,0,Math.PI*2);ctx.fill();ctx.restore();

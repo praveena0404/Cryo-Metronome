@@ -52,3 +52,7 @@ function complete(){running=false;ended=true;score+=Math.round(sync*1000)+Math.c
 function lose(msg){running=false;ended=true;show('VAULT FAILURE',msg+'<br><br>Try again: move weights in smaller steps and watch the fracture and EMP indicators.','Retry level');$('overlayBtn').onclick=()=>{init(level);start()}}
 $('overlayBtn').onclick=()=>{if(ended)init(level);start()};$('restart').onclick=restart;
 $('pause').onclick=()=>{if(running){running=false;paused=true;show('PAUSED','The cryogenic vault is safely paused.','Resume');$('overlayBtn').onclick=start}else if(paused)start()};
+function activeLock(i){return empLeft>0&&lastUsed===i}
+function moveWeight(i,delta){if(!running||i<0||i>=lanes.length||activeLock(i))return;lanes[i].pos=clamp(lanes[i].pos+delta,.04,.96);selected=i;lastUsed=i;hud()}
+function setWeightFromX(i,x){if(!running||activeLock(i))return;let lane=lanes[i];lane.pos=clamp((x-(lane.x-145))/290,.04,.96);selected=i;lastUsed=i;hud()}
+function selectLane(i){selected=(i+lanes.length)%lanes.length;hud()}

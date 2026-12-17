@@ -40,3 +40,7 @@ const configs=[
 {name:'Cryo Grand Finale',time:88,lanes:[{x:230,y:170,target:.82,shift:.14},{x:480,y:285,target:1.25,shift:.15},{x:730,y:400,target:1.72,shift:.13}],fractures:[{lane:0,at:.36,width:.15,period:5.8},{lane:1,at:.72,width:.14,period:6.1},{lane:2,at:.23,width:.15,period:5.5}],emp:true,hold:10}
 ];
 let level=0,lanes=[],fractures=[],time=0,clock=0,selected=0,sync=0,running=false,paused=false,ended=false,empLeft=0,empTimer=0,lastUsed=-1,score=0,lastFrame=0,dragging=-1;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function makeLane(o,i){return {...o,pos:.5,progress:0,phase:i*.8,platformX:o.x,beat:0,match:false}}
+function show(title,msg,btn){$('overlayTitle').textContent=title;$('overlayText').innerHTML=msg;$('overlayBtn').textContent=btn;$('overlay').style.display='grid'}
+function hide(){$('overlay').style.display='none'}

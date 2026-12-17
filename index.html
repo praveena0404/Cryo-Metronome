@@ -14,3 +14,8 @@ button{border:0;border-radius:9px;padding:10px 15px;background:#77d9ed;color:#06
 .overlay{position:absolute;inset:0;background:#061321e8;display:grid;place-items:center;padding:18px;text-align:center}.panel{max-width:570px;background:#11263a;border:1px solid #42617b;border-radius:16px;padding:23px;box-shadow:0 15px 50px #0009}.panel h2{margin:0 0 8px;font-size:clamp(24px,4vw,35px)}.panel p{color:#c4d7e7;line-height:1.55}
 .controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a9bdcf;font-size:13px;margin-top:10px}kbd{background:#172d42;border:1px solid #46617a;border-radius:5px;padding:2px 7px;color:#fff}
 .actions{display:flex;gap:8px}.touch{display:none;gap:8px;margin-top:10px}.touch button{flex:1;touch-action:none}
+@media(max-width:650px){.hud{grid-template-columns:repeat(3,1fr)}.touch{display:flex}.controls .keys{display:none}}
+</style></head>
+<body><main>
+<header><div><h1>FROST <span>VALVE METRONOME</span></h1><div class="sub">Cryogenic vault physics puzzle · Tune the weights. Sync the platforms. Avoid the cracks.</div></div><div class="actions"><button class="secondary" id="restart">↻ Restart</button><button id="pause">Pause</button></div></header>
+<section class="hud">

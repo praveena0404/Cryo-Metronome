@@ -98,3 +98,8 @@ if(selectedLane){ctx.strokeStyle='#b8f4ff';ctx.lineWidth=2;ctx.setLineDash([5,5]
 });
 if(empLeft>0){ctx.fillStyle='#ff525222';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffb6b6';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('⚡ EMP PULSE — LAST USED SWITCH LOCKED',480,505)}else if(configs[level].emp){ctx.fillStyle='#9db8cc';ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillText('NEXT EMP: '+Math.max(0,empTimer).toFixed(1)+'s',930,520)}
 ctx.textAlign='left';ctx.fillStyle='#d9edf8';ctx.font='12px system-ui';ctx.fillText('SELECTED LANE: '+(selected+1)+'  ·  '+(activeLock(selected)?'LOCKED':'READY'),28,520);
+}
+function loop(t){let dt=Math.min((t-lastFrame)/1000||0,.04);lastFrame=t;update(dt);draw();requestAnimationFrame(loop)}
+init(0);requestAnimationFrame(loop);
+})();
+</script></body></html>

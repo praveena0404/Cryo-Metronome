@@ -94,3 +94,7 @@ ctx.fillStyle='#d7f4ff';ctx.font='11px system-ui';ctx.fillText('WEIGHT '+Math.ro
 ctx.fillStyle='#30495c';rounded(l.x-145,y+91,290,10,5,'#30495c');rounded(l.x-145,y+91,290*l.progress,10,5,l.match?'#65e6c5':'#6da8ca');ctx.fillStyle='#eaf8ff';ctx.fillText(l.progress>=1?'SYNCED':(locked?'SWITCH LOCKED':(l.match?'ON BEAT':'TUNE WEIGHT')),l.x-145,y+119);
 let px=l.platformX,py=y+155;rounded(px-50,py-9,100,18,5,l.match?'#70e6cb':'#7392a8','#d6f5ff');ctx.fillStyle='#e9faff';ctx.beginPath();ctx.arc(px,py-19,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a9c5d8';ctx.font='11px system-ui';ctx.fillText('PLATFORM',px-30,py+24);
 let pulse=(Math.sin(l.beat*2)+1)/2;ctx.fillStyle='#28465d';ctx.beginPath();ctx.arc(l.x+145,y-34,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#72e4ef';ctx.beginPath();ctx.arc(l.x+145,y-34,4+pulse*7,0,Math.PI*2);ctx.fill();
+if(selectedLane){ctx.strokeStyle='#b8f4ff';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.strokeRect(l.x-180,y-60,360,190);ctx.setLineDash([])}
+});
+if(empLeft>0){ctx.fillStyle='#ff525222';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffb6b6';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('⚡ EMP PULSE — LAST USED SWITCH LOCKED',480,505)}else if(configs[level].emp){ctx.fillStyle='#9db8cc';ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillText('NEXT EMP: '+Math.max(0,empTimer).toFixed(1)+'s',930,520)}
+ctx.textAlign='left';ctx.fillStyle='#d9edf8';ctx.font='12px system-ui';ctx.fillText('SELECTED LANE: '+(selected+1)+'  ·  '+(activeLock(selected)?'LOCKED':'READY'),28,520);

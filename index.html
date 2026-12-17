@@ -65,3 +65,7 @@ function update(dt){if(!running)return;clock+=dt;time-=dt;let cfg=configs[level]
 if(cfg.emp){empTimer-=dt;if(empTimer<=0){empLeft=2.2;empTimer=10+Math.random()*4}if(empLeft>0)empLeft=Math.max(0,empLeft-dt)}
 let allProgress=0;
 lanes.forEach((l,i)=>{
+ let target=l.target+Math.sin(clock*.38+i*1.7)*l.shift+Math.sin(clock*.13+i)*l.shift*.45;
+ let cadence=.48+l.pos*1.55,diff=Math.abs(cadence-target),tol=level<2?.12:.105;
+ let inFracture=false;
+ fractures.filter(f=>f.lane===i).forEach(f=>{let phase=clock%f.period,active=phase>f.period*.42&&phase<f.period*.75;if(active&&Math.abs(l.pos-f.at)<f.width/2)inFracture=true});

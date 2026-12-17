@@ -82,3 +82,7 @@ function draw(){
 ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#102a40');bg.addColorStop(1,'#071522');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 for(let x=20;x<W;x+=100){ctx.strokeStyle='#6ba0b622';ctx.strokeRect(x,35,80,465)}
 ctx.fillStyle='#c9f3ff';ctx.font='14px system-ui';ctx.fillText('CRYOGENIC STORAGE VAULT  //  FROST-VALVE ARRAY',28,25);
+lanes.forEach((l,i)=>{
+let y=l.y,selectedLane=i===selected,locked=activeLock(i);
+rounded(l.x-175,y-55,350,185,14,'#17344a','#43647b');ctx.fillStyle='#a6c7d9';ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('METRONOME LANE '+(i+1),l.x-158,y-34);
+let target=l.target+Math.sin(clock*.38+i*1.7)*l.shift+Math.sin(clock*.13+i)*l.shift*.45;

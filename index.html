@@ -77,3 +77,8 @@ lanes.forEach((l,i)=>{
  sync=allProgress/lanes.length;if(!running)return;
  if(lanes.every(l=>l.progress>=1)){complete();return}
  if(time<=0)lose('The vault timer expired before every platform cadence was synchronized.');hud()}
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function draw(){
+ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#102a40');bg.addColorStop(1,'#071522');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+for(let x=20;x<W;x+=100){ctx.strokeStyle='#6ba0b622';ctx.strokeRect(x,35,80,465)}
+ctx.fillStyle='#c9f3ff';ctx.font='14px system-ui';ctx.fillText('CRYOGENIC STORAGE VAULT  //  FROST-VALVE ARRAY',28,25);

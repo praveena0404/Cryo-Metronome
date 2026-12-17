@@ -27,3 +27,7 @@ button{border:0;border-radius:9px;padding:10px 15px;background:#77d9ed;color:#06
 </section>
 <div class="stage"><canvas id="game" width="960" height="540" aria-label="Frost Valve Metronome puzzle game"></canvas><div class="overlay" id="overlay"><div class="panel"><h2 id="overlayTitle">FROST VALVE METRONOME</h2><p id="overlayText">Slide each pendulum weight along its frost-valve rail until its platform cadence matches the target tempo. Hold the match to charge the sync meter. Avoid active brittle frost fractures. EMP pulses can temporarily lock the last switch you moved.</p><button id="overlayBtn">Start Level 1</button></div></div></div>
 <div class="controls"><div class="keys"><kbd>←</kbd><kbd>→</kbd> move weight · <kbd>Tab</kbd> select lane · <kbd>Mouse</kbd> drag weight · <kbd>R</kbd> restart · <kbd>P</kbd> pause</div><div>Keep the beat inside the cyan target band to build sync.</div></div>
+<div class="touch"><button class="secondary" id="prev">◀ Lane</button><button class="secondary" id="left">− Weight</button><button id="right">+ Weight</button><button class="secondary" id="next">Lane ▶</button></div>
+</main>
+<script>
+(()=>{

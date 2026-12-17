@@ -56,3 +56,8 @@ function activeLock(i){return empLeft>0&&lastUsed===i}
 function moveWeight(i,delta){if(!running||i<0||i>=lanes.length||activeLock(i))return;lanes[i].pos=clamp(lanes[i].pos+delta,.04,.96);selected=i;lastUsed=i;hud()}
 function setWeightFromX(i,x){if(!running||activeLock(i))return;let lane=lanes[i];lane.pos=clamp((x-(lane.x-145))/290,.04,.96);selected=i;lastUsed=i;hud()}
 function selectLane(i){selected=(i+lanes.length)%lanes.length;hud()}
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')moveWeight(selected,-.025);if(e.key==='ArrowRight')moveWeight(selected,.025);if(e.key==='Tab'){e.preventDefault();selectLane(selected+1)}if(e.key.toLowerCase()==='r')restart();if(e.key.toLowerCase()==='p')$('pause').click()});
+function canvasPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+canvas.addEventListener('pointerdown',e=>{let p=canvasPos(e),found=-1;lanes.forEach((l,i)=>{let wx=l.x-145+l.pos*290;if(Math.hypot(p.x-wx,p.y-(l.y+37))<32)found=i});if(found>=0){dragging=found;selected=found;canvas.setPointerCapture(e.pointerId);setWeightFromX(found,p.x)}else{let nearest=lanes.map((l,i)=>({i,d:Math.hypot(p.x-l.x,p.y-l.y)})).sort((a,b)=>a.d-b.d)[0];if(nearest&&nearest.d<130)selectLane(nearest.i)}});
+canvas.addEventListener('pointermove',e=>{if(dragging>=0)setWeightFromX(dragging,canvasPos(e).x)});canvas.addEventListener('pointerup',()=>dragging=-1);canvas.addEventListener('pointercancel',()=>dragging=-1);
+$('left').onclick=()=>moveWeight(selected,-.035);$('right').onclick=()=>moveWeight(selected,.035);$('prev').onclick=()=>selectLane(selected-1);$('next').onclick=()=>selectLane(selected+1);

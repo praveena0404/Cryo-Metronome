@@ -73,3 +73,7 @@ lanes.forEach((l,i)=>{
  let locked=activeLock(i);
  if(diff<tol&&!locked){l.progress=Math.min(1,l.progress+dt/cfg.hold);l.match=true}else{l.progress=Math.max(0,l.progress-dt*.12);l.match=false}
  l.beat+=dt*(.7+cadence*.85);l.platformX=l.x+Math.sin(l.beat)*65;allProgress+=l.progress;
+});
+ sync=allProgress/lanes.length;if(!running)return;
+ if(lanes.every(l=>l.progress>=1)){complete();return}
+ if(time<=0)lose('The vault timer expired before every platform cadence was synchronized.');hud()}

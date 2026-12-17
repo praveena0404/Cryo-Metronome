@@ -61,3 +61,7 @@ function canvasPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r
 canvas.addEventListener('pointerdown',e=>{let p=canvasPos(e),found=-1;lanes.forEach((l,i)=>{let wx=l.x-145+l.pos*290;if(Math.hypot(p.x-wx,p.y-(l.y+37))<32)found=i});if(found>=0){dragging=found;selected=found;canvas.setPointerCapture(e.pointerId);setWeightFromX(found,p.x)}else{let nearest=lanes.map((l,i)=>({i,d:Math.hypot(p.x-l.x,p.y-l.y)})).sort((a,b)=>a.d-b.d)[0];if(nearest&&nearest.d<130)selectLane(nearest.i)}});
 canvas.addEventListener('pointermove',e=>{if(dragging>=0)setWeightFromX(dragging,canvasPos(e).x)});canvas.addEventListener('pointerup',()=>dragging=-1);canvas.addEventListener('pointercancel',()=>dragging=-1);
 $('left').onclick=()=>moveWeight(selected,-.035);$('right').onclick=()=>moveWeight(selected,.035);$('prev').onclick=()=>selectLane(selected-1);$('next').onclick=()=>selectLane(selected+1);
+function update(dt){if(!running)return;clock+=dt;time-=dt;let cfg=configs[level];
+if(cfg.emp){empTimer-=dt;if(empTimer<=0){empLeft=2.2;empTimer=10+Math.random()*4}if(empLeft>0)empLeft=Math.max(0,empLeft-dt)}
+let allProgress=0;
+lanes.forEach((l,i)=>{

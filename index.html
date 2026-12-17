@@ -31,3 +31,7 @@ button{border:0;border-radius:9px;padding:10px 15px;background:#77d9ed;color:#06
 </main>
 <script>
 (()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H=540,$=id=>document.getElementById(id);
+const configs=[
+{name:'Quiet Chamber',time:60,lanes:[{x:480,y:245,target:1.18,shift:.06}],fractures:[],emp:false,hold:5},
+{name:'Twin Ice Lanes',time:68,lanes:[{x:300,y:205,target:.92,shift:.08},{x:660,y:330,target:1.42,shift:.07}],fractures:[],emp:false,hold:6},
